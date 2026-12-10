@@ -10,11 +10,11 @@
     input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
     input { background: #2c2c3d; color: #fff; }
     button { background: #4f46e5; color: #fff; font-weight: bold; cursor: pointer; }
-    #app { display: none; }
+    #app { display: none; max-width: 600px; margin: 30px auto; background: #1e1e2a; padding: 20px; border-radius: 12px; }
     .bar { display: flex; gap: 8px; margin-bottom: 12px; }
     .bar input { margin-top: 0; flex: 1; }
-    .bar button { width: auto; margin-top: 0; padding: 0 16px; }
-    iframe { width: 100%; height: 70vh; border: 1px solid #333; border-radius: 10px; background: #fff; }
+    .bar button { width: auto; margin-top: 0; padding: 0 18px; }
+    .note { color: #b8b8d0; font-size: 14px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -25,15 +25,16 @@
   </div>
 
   <div id="app">
+    <h3>فتح الروابط</h3>
     <div class="bar">
-      <input type="text" id="urlInput" placeholder="اكتب رابط مثل https://example.com" />
+      <input type="text" id="urlInput" placeholder="اكتب الرابط مثل student.metmans.edu.eg/login" />
       <button onclick="openUrl()">افتح</button>
     </div>
-    <iframe id="frame" src="about:blank"></iframe>
+    <p class="note">الرابط هيفتح في صفحة جديدة كاملة عشان المواقع اللي بتمنع العرض جوه إطار تشتغل معاك بدون مشاكل.</p>
   </div>
 
   <script>
-    const SECRET = "123456"; // تقدر تغير الرقم ده للرمز السري بتاعكم
+    const SECRET = "123456"; // غيّر الرمز السري هنا لو حابب
     function checkPass() {
       const val = document.getElementById("passInput").value.trim();
       if (val === SECRET) {
@@ -49,7 +50,7 @@
       if (!u.startsWith("http://") && !u.startsWith("https://")) {
         u = "https://" + u;
       }
-      document.getElementById("frame").src = u;
+      window.open(u, "_blank", "noopener,noreferrer");
     }
   </script>
 </body>
